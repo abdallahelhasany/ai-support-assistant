@@ -10,5 +10,11 @@
         @error('email') <p class="field-error">{{ $message }}</p> @enderror
         <button class="btn" type="submit">Sign in</button>
     </form>
+        <p class="demo-note">
+            <strong>Demo accounts</strong><br>
+            admin@harborhosting.test (admin)<br>
+            agent@harborhosting.test (agent)<br>
+            Password: <span class="pw">demo-password</span>
+        </p>
 </div>
 @endsection
