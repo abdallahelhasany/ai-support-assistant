@@ -1,0 +1,78 @@
+
+   PASS  Tests\Unit\ChunkerTest
+  ✓ short article stays in one chunk
+  ✓ long article is split and no chunk exceeds the limit
+  ✓ a single oversized paragraph is split on sentences
+  ✓ a sentence longer than the limit is wrapped
+  ✓ empty body gives no chunks
+
+   PASS  Tests\Unit\LocalDriversTest
+  ✓ hashed embeddings are deterministic and unit length                  0.01s  
+  ✓ text without terms embeds to the zero vector and scores zero
+  ✓ cosine of related texts beats unrelated texts
+  ✓ extractive answer uses only sentences from the passages
+  ✓ extractive answer falls back to first sentence without overlap
+  ✓ extractive driver says what it is
+
+   PASS  Tests\Unit\TokenizerTest
+  ✓ terms drop stop words and stem plurals
+  ✓ terms keep repeats and non latin words
+  ✓ sentences split on punctuation and line breaks
+  ✓ question normalisation ignores case spacing and punctuation
+
+   PASS  Tests\Feature\AnswerQuestionTest
+  ✓ answerable question returns the article as its citation              0.18s  
+  ✓ the page shows the answer with a link to the source article          0.05s  
+  ✓ off topic question escalates and creates exactly one ticket with th… 0.01s  
+  ✓ low confidence match records the attempted retrieval on the ticket   0.01s  
+  ✓ the same question twice does not create two tickets                  0.02s  
+  ✓ a resolved ticket does not swallow a later repeat of the question    0.01s  
+  ✓ different unanswerable questions get their own tickets               0.01s  
+  ✓ empty knowledge base escalates with zero confidence                  0.01s  
+  ✓ confidence ordering picks the better article of two                  0.01s  
+  ✓ chunking splits long articles and retrieval finds a passage from th… 0.02s  
+  ✓ unpublished articles are never used for answers                      0.01s  
+  ✓ the answer only contains text from the cited passages                0.01s  
+  ✓ every message of a conversation is logged in order                   0.02s  
+  ✓ question is validated                                                0.02s  
+  ✓ conversation continues in one session until reset                    0.03s  
+
+   PASS  Tests\Feature\HttpDriversTest
+  ✓ embedding request shape and response ordering                        0.03s  
+  ✓ embedding driver identifier names the model                          0.01s  
+  ✓ embedding http error raises a driver exception                       0.01s  
+  ✓ embedding response with wrong count is rejected                      0.01s  
+  ✓ embedding without an api key never calls the network                 0.01s  
+  ✓ chat request shape carries the passages and the question             0.01s  
+  ✓ chat http error and empty answer raise driver exceptions             0.01s  
+  ✓ chat without an api key never calls the network                      0.01s  
+  ✓ the container resolves the driver named in config                    0.01s  
+  ✓ an unknown driver name is refused                                    0.01s  
+  ✓ full flow with both http drivers over a faked client                 0.02s  
+  ✓ a failing model call stores nothing and tells the visitor            0.02s  
+
+   PASS  Tests\Feature\KnowledgeBaseAdminTest
+  ✓ guests are sent to the login page                                    0.02s  
+  ✓ staff can sign in and out                                            0.23s  
+  ✓ admin creates an article and it is chunked and indexed               0.02s  
+  ✓ editing an article replaces its chunks and keeps the slug            0.02s  
+  ✓ duplicate titles get unique slugs                                    0.01s  
+  ✓ agents cannot create edit or delete articles                         0.02s  
+  ✓ article form is validated                                            0.01s  
+  ✓ deleting an article removes its chunks                               0.01s  
+  ✓ unpublished articles return 404 publicly and published ones render   0.02s  
+  ✓ article page lists the questions it actually answered                0.02s  
+  ✓ an agent resolves and reopens a ticket                               0.02s  
+  ✓ ticket list filters by status                                        0.02s  
+  ✓ error pages use the house theme                                      0.01s  
+
+   PASS  Tests\Feature\ReportsAndReindexTest
+  ✓ unanswered report lists escalated questions most asked first         0.03s  
+  ✓ dashboard summary counts answers escalations and rate                0.02s  
+  ✓ conversation log shows questions answers and the ticket link         0.02s  
+  ✓ chunks from another embedding model are ignored until reindexed      0.01s  
+  ✓ reindex command fails cleanly when the real driver has no key        0.01s  
+
+  Tests:    60 passed (254 assertions)
+  Duration: 1.22s
+
